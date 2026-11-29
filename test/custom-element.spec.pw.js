@@ -138,6 +138,32 @@ const secondLine = false;</code></pre>
       colorMatches: true
     });
 
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await page.locator("#explicit").evaluate(element => {
+        const code = element.querySelector("code");
+        code.textContent = `const explicit = "${"x".repeat(200)}";`;
+        const pre = element.querySelector("pre");
+        pre.scrollLeft = pre.scrollWidth;
+        const button = element.shadowRoot.querySelector("button").getBoundingClientRect();
+        const preBox = pre.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(code);
+        const textBox = text.getBoundingClientRect();
+        code.textContent = "const explicit = true;";
+        return {
+          buttonAbovePre: button.bottom <= preBox.top,
+          buttonAboveText: button.bottom <= textBox.top,
+          buttonInsideHost: button.right <= element.getBoundingClientRect().right
+        };
+      })).toEqual({
+        buttonAbovePre: true,
+        buttonAboveText: true,
+        buttonInsideHost: true
+      });
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+
     await page.locator("#explicit button").click();
     await expect(page.locator("#explicit button")).toHaveText("Copied");
     expect(await page.evaluate(() => ({

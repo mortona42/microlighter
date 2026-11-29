@@ -29,6 +29,23 @@ template.innerHTML = `
       grid-column: 2;
     }
 
+    /* The copy button gets a row of its own above the code, so it never
+       covers a line, however long, at any width. */
+    :host([controls~="copy"]) {
+      background: var(--syntax-background, #fff);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    :host([controls~="copy"]) ::slotted(pre) {
+      border-start-end-radius: 0 !important;
+      border-start-start-radius: 0 !important;
+      grid-row: 2;
+    }
+
+    :host([controls~="copy"]) .line-numbers {
+      grid-row: 2;
+    }
+
     .line-numbers {
       align-self: stretch;
       background: var(--syntax-background, #fff);
@@ -65,7 +82,7 @@ template.innerHTML = `
       grid-row: 1;
       justify-self: end;
       line-height: 1;
-      margin: 0.5rem;
+      margin: 0.5rem 0.5rem 0;
       padding: 0.5rem 0.625rem;
       position: relative;
       z-index: 2;

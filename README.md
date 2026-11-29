@@ -129,7 +129,7 @@ Import the optional `<micro-lighter>` custom element:
 | Attribute | Description |
 | --- | --- |
 | `language` | Language to use. Overrides language metadata on `<pre>` or `<code>` |
-| `controls="copy"` | Adds a copy button |
+| `controls="copy"` | Adds a copy button, in a row of its own above the code |
 | `line-numbers` | Adds a line number gutter without changing copied code |
 
 Style the controls with `::part(copy-button)` and `::part(line-numbers)`.
